@@ -1,15 +1,17 @@
 import React from 'react';
 import './RightMenu.css';
+import accountImg from "../../assets/images/account.png";
+import slotImg from "../../assets/images/slot.jpeg";
 
 const RightMenu = () => {
   const suggestedAccounts = [
     {
-      photo: './src/assets/images/account.png',
+      photo: accountImg,
       name: 'Cristiano Ronaldo',
       bio: 'Football Player',
     },
     {
-      photo: './src/assets/images/slot.jpeg',
+      photo: slotImg,
       name: 'Arne Slot',
       bio: 'Football Coach',
     },

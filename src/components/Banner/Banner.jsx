@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import './Banner.css';
+import banner1Img from "../../assets/images/banner1.png";
+import banner2Img from "../../assets/images/banner2.png";
+import banner3Img from "../../assets/images/banner3.png";
+
+const images = [banner1Img, banner2Img, banner3Img];
 
 const Banner = () => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    const images = [
-        "../../src/assets/images/banner1.png", 
-        "../../src/assets/images/banner2.png", 
-        "../../src/assets/images/banner3.png",
-    ];
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -15,7 +15,7 @@ const Banner = () => {
         }, 3000); 
 
         return () => clearInterval(interval); 
-    }, [images.length]);
+    }, []);
 
     const handleButtonClick = (index) => {
         setCurrentImageIndex(index);
