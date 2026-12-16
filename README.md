@@ -22,12 +22,12 @@ Built as a front-end prototype in React. Sportofolio placed in the **top 8 of th
 | --- | --- |
 | UI | React 18, React Router 7, Framer Motion |
 | Styling | CSS per component, Bootstrap 5, Font Awesome, Remix Icon, React Icons |
-| Build | Vite |
+| Build | Vite 7 |
 | Integrations | Google Gemini API (AI search), EmailJS (welcome email) |
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org/) 18 or newer.
+You need [Node.js](https://nodejs.org/) 20.19 or newer.
 
 ```bash
 git clone https://github.com/ZeyadWaleed7/sportofolio-app.git
