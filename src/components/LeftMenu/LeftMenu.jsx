@@ -1,14 +1,17 @@
 import React from 'react';
 import './LeftMenu.css';
-import { FaUser, FaSearch, FaCompass, FaPlus, FaCog, FaSignOutAlt, FaRegFileAlt, FaShoppingCart, FaInfo } from 'react-icons/fa';
+import { FaUser, FaSearch, FaCompass, FaPlus, FaCog, FaSignOutAlt, FaRegFileAlt, FaShoppingCart } from 'react-icons/fa';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { FaCircleInfo } from 'react-icons/fa6';
 
 const LeftMenu = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { logout } = useAuth();
 
   const handleLogout = () => {
+    logout();
     navigate('/', { replace: true });
   };
 

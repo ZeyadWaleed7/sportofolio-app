@@ -1,33 +1,61 @@
-import React, { useState } from "react";
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import Home from "./components/Home/Home";
-import Login from "./components/Login/Login";
-import Signup from "./components/Signup/Signup";
-import ForgetPassword from "./components/Forget-Password/ForgetPassword";
-import CoachProfile from "./components/CoachProfile/CoachProfile";
-import PlayerProfile from "./components/PlayerProfile/PlayerProfile";
-import NetworkPage from "./components/Network/NetworkPage";
-import Store from "./components/Store/Store";
-import Create from "./components/Create/Create";
-import Policy from "./components/Policies/Policy";
-import Settings from "./components/Settings/Settings";
-import AISearch from "./components/AISearch/AISearch";
-import AboutUS from "./components/About/About";
+import Login from "./pages/Login/Login";
+import Signup from "./pages/Signup/Signup";
+import ForgotPassword from "./pages/ForgotPassword/ForgotPassword";
+import Home from "./pages/Home/Home";
+import Profile from "./pages/Profile/Profile";
+import NetworkPage from "./pages/Network/NetworkPage";
+import Store from "./pages/Store/Store";
+import Create from "./pages/Create/Create";
+import Policy from "./pages/Policies/Policy";
+import Settings from "./pages/Settings/Settings";
+import AISearch from "./pages/AISearch/AISearch";
+import About from "./pages/About/About";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 
-function AnimatedRoutes({ isAuthorized, handleLogin }) {
+const pageVariants = {
+    initial: { opacity: 0.5 },
+    animate: { opacity: 1 },
+    exit: { opacity: 0.5 },
+};
+
+const pageTransition = { duration: 0.2 };
+
+// Fades every page in and out when the route changes.
+function AnimatedPage({ children }) {
+    return (
+        <motion.div
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            variants={pageVariants}
+            transition={pageTransition}
+        >
+            {children}
+        </motion.div>
+    );
+}
+
+// Route paths are matched case-insensitively, so /create and /Create both work.
+const pages = [
+    { path: "/signup", element: <Signup /> },
+    { path: "/ForgetPassword", element: <ForgotPassword /> },
+    { path: "/CoachProfile", element: <Profile role="coach" /> },
+    { path: "/PlayerProfile", element: <Profile role="player" /> },
+    { path: "/home", element: <Home /> },
+    { path: "/network", element: <NetworkPage /> },
+    { path: "/store", element: <Store /> },
+    { path: "/policies", element: <Policy /> },
+    { path: "/settings", element: <Settings /> },
+    { path: "/Create", element: <Create /> },
+    { path: "/AISearch", element: <AISearch /> },
+    { path: "/aboutus", element: <About /> },
+];
+
+function AnimatedRoutes() {
     const location = useLocation();
-
-    const pageVariants = {
-        initial: { opacity: 0.5 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0.5 },
-    };
-    
-    const pageTransition = {
-        duration: 0.2,
-    };
-    
+    const { isAuthorized, login } = useAuth();
 
     return (
         <AnimatePresence mode="wait">
@@ -35,193 +63,25 @@ function AnimatedRoutes({ isAuthorized, handleLogin }) {
                 <Route
                     path="/"
                     element={
-                        isAuthorized ? <Navigate to="/home" replace /> : <Login onLogin={handleLogin} />
+                        isAuthorized ? <Navigate to="/home" replace /> : <Login onLogin={login} />
                     }
                 />
-                <Route
-                    path="/signup"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <Signup />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/ForgetPassword"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <ForgetPassword />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/CoachProfile"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <CoachProfile />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/PlayerProfile"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <PlayerProfile />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/home"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <Home />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/network"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <NetworkPage />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/store"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <Store />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/policies"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <Policy />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/settings"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <Settings />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/Create"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <Create />
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/AISearch"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <AISearch/>
-                        </motion.div>
-                    }
-                />
-                <Route
-                    path="/aboutus"
-                    element={
-                        <motion.div
-                            initial="initial"
-                            animate="animate"
-                            exit="exit"
-                            variants={pageVariants}
-                            transition={pageTransition}
-                        >
-                            <AboutUS />
-                        </motion.div>
-                    }
-                />
+                {pages.map(({ path, element }) => (
+                    <Route key={path} path={path} element={<AnimatedPage>{element}</AnimatedPage>} />
+                ))}
+                <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </AnimatePresence>
     );
 }
 
 function App() {
-    const [isAuthorized, setIsAuthorized] = useState(false);
-
-    const handleLogin = () => {
-        setIsAuthorized(true);
-    };
-
     return (
-        <Router>
-            <AnimatedRoutes isAuthorized={isAuthorized} handleLogin={handleLogin} />
-        </Router>
+        <AuthProvider>
+            <Router>
+                <AnimatedRoutes />
+            </Router>
+        </AuthProvider>
     );
 }
 

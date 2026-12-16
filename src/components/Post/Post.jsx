@@ -1,12 +1,14 @@
 import React from 'react';
 import { FaThumbsUp, FaComment, FaRetweet  } from 'react-icons/fa';
 import './Post.css';
+import postImg from "../../assets/images/post.png";
+import profilepostpicImg from "../../assets/images/profilepostpic.png";
 
 const Post = () => {
   return (
     <div className="post">
       <div className="post-header">
-        <img src="src/assets/images/profilepostpic.png" alt="Profile" className="post-profile-pic" />
+        <img src={profilepostpicImg} alt="Profile" className="post-profile-pic" />
         <div className="post-user-info">
           <p className="post-user-name">Real Madrid C.F.</p>
           <p className="post-time">2h</p>
@@ -19,7 +21,7 @@ const Post = () => {
         #RMCity #RayoRealMadrid
         </p>
 
-        <img src="src/assets/images/post.png" alt="Post content" className="post-image" />
+        <img src={postImg} alt="Post content" className="post-image" />
       </div>
 
       <div className="post-actions">
